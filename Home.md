@@ -81,6 +81,9 @@ with h5py.File(path, 'r') as f:
 
 ```
 
+
+### Example: how to access to a specific pair of stimulus and response
+
 ## 3. Differences Between Merged HDF5 Files and Datastore-Created HDF5 Files
 
 When working with HDF5 files in the context of Mozaik simulations, it's important to understand the differences between files created directly from a datastore and those that are merged from multiple HDF5 files. These differences primarily arise from the purpose and process of their creation.
