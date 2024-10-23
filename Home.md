@@ -49,7 +49,7 @@ To access data stored in the HDF5 files, you can use the `h5py` library in Pytho
 import h5py
 
 # Open the HDF5 file
-with h5py.File('path/to/your/hdf5_file.h5', 'r') as f:
+with h5py.File(path, 'r') as f:
     # Access root attributes
     default_parameters = eval(f.attrs['default_parameters'])
     info = eval(f.attrs['info'])
@@ -57,11 +57,13 @@ with h5py.File('path/to/your/hdf5_file.h5', 'r') as f:
 
     # Iterate over model subgroups
     for model_key in f.keys():
+        print('inspecting dataset for model:', model_key)
         model_subgroup = f[model_key]
         model_parameters = eval(model_subgroup.attrs['parameters'])
 
         # Iterate over stimulus subgroups
         for stim_key in model_subgroup.keys():
+            print('inspecting dataset for stimulus:', stim_key)
             stim_subgroup = model_subgroup[stim_key]
             varying_params = stim_subgroup.attrs['Varying parameters']
             constant_params = stim_subgroup.attrs['Constant parameters']
@@ -69,13 +71,14 @@ with h5py.File('path/to/your/hdf5_file.h5', 'r') as f:
             # Access datasets
             for sheet in sheets:
                 data = stim_subgroup[sheet][:]
-                print(f"Data for sheet {sheet}: {data}")
+                print(f"data shape for sheet {sheet}: {data.shape}")
 
             # Access stimuli and indices
             stimuli = stim_subgroup['stimuli'][:]
             stimuli_idx = stim_subgroup['stimuli_idx'][:]
-            print(f"Stimuli: {stimuli}")
-            print(f"Stimuli Indices: {stimuli_idx}")
+            print(f"stimuli shape: {stimuli.shape}")
+            print(f"stimuli_idx shape: {stimuli_idx.shape}")
+
 ```
 
 ## 3. Differences Between Merged HDF5 Files and Datastore-Created HDF5 Files
