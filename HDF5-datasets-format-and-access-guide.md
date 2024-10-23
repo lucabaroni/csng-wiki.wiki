@@ -14,7 +14,6 @@
 5. [Function Descriptions](#4-function-descriptions)
    - [`export_from_datastore_to_hdf5`](#export_from_datastore_to_hdf5)
    - [`merge_hdf5_files`](#merge_hdf5_files)
-6. [Conclusion](#conclusion)
 
 ## Overview
 
